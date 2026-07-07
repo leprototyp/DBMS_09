@@ -49,7 +49,8 @@ Open that URL in your browser before writing a single line of code — the Swagg
 
 > **Screenshot 1:** Take a screenshot of the Swagger UI showing the list of available endpoints.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="1845" height="1003" alt="1" src="https://github.com/user-attachments/assets/370c0265-5c69-454c-b731-b371198083c1" />
+
 
 ---
 
@@ -102,7 +103,8 @@ python3 --version
 
 > **Screenshot 2:** Take a screenshot showing the version outputs of `uv` and `python3`.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="818" height="377" alt="2" src="https://github.com/user-attachments/assets/ea6da232-81be-480a-8e18-f1be68769294" />
+
 
 ---
 
@@ -161,7 +163,8 @@ uv run python -c "import requests; print('requests', requests.__version__)"
 
 > **Screenshot 3:** Take a screenshot showing the output confirming `requests` is available.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="1522" height="74" alt="3" src="https://github.com/user-attachments/assets/406f3867-e304-4f02-adae-154077f4acc9" />
+
 
 ### Step 5 – Commit
 
@@ -175,11 +178,13 @@ git push -u origin main
 
 **Question 1.1:** `uv` creates a `uv.lock` file alongside `pyproject.toml`. What is the difference between the two files? Why should `uv.lock` be committed to version control?
 
-> *Your answer:*
+> *Your answer:*pyproject.toml describes the project metadata, dependencies and build configuration. It defines which packages the project needs, but it does not fix the exact versions of all installed dependencies.
+
+uv.lock contains the exact resolved versions of the dependencies and their transitive dependencies. It should be committed to version control because it ensures that every developer and every build environment uses the same package versions, making the project reproducible and avoiding "works on my machine" problems.
 
 **Question 1.2:** `uv run` executes a command inside the project's virtual environment without you having to activate it manually. What problem does this solve compared to relying on the system-wide Python installation?
 
-> *Your answer:*
+> *Your answer:*Using uv run avoids relying on the system-wide Python installation, which may have different Python versions or packages installed. It automatically uses the project's virtual environment and dependencies, ensuring that the application runs with the correct and isolated environment.
 
 ---
 
@@ -269,7 +274,8 @@ for p in parts:
 
 > **Screenshot 4:** Take a screenshot showing the parts list printed in the Python REPL.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="771" height="314" alt="4" src="https://github.com/user-attachments/assets/bd0ca25b-99e2-47a5-91ca-6b67b7b754e9" />
+
 
 Exit with `exit()`.
 
@@ -285,11 +291,11 @@ git push
 
 **Question 2.1:** `r.raise_for_status()` raises an exception if the server returned a 4xx or 5xx status code. What would happen if this call were omitted and the server returned `409 Conflict`?
 
-> *Your answer:*
+> *Your answer:*If r.raise_for_status() was omitted and the server returned a 409 Conflict, the program would continue execution and might try to process the error response as if it was a successful response. This could lead to incorrect behavior or hidden errors. raise_for_status() makes HTTP errors visible by raising an exception that can be handled by the application.
 
 **Question 2.2:** `BASE_URL` and `HEADERS` are module-level variables set at runtime by the connection dialog. Why is this approach preferable to reading them from a configuration file on disk?
 
-> *Your answer:*
+> *Your answer:*Setting BASE_URL and HEADERS at runtime allows the application to receive the API connection information from the user without storing sensitive data on disk. This makes it easier to connect to different servers and avoids exposing the API key in a configuration file that could be accessed by other users or applications.
 
 ---
 
@@ -376,7 +382,11 @@ root.mainloop()
 > Now add `top.grab_set()` after the `Toplevel` creation and repeat.
 > Describe the difference.
 
-> *Your answer:*
+> *Your answer:*Without grab_set(), the user can interact with both the dialog window and the main window at the same time.
+>  The dialog is not modal, so clicks on the main window are still accepted.
+
+After adding top.grab_set(), the dialog becomes modal. All user input is directed to the dialog window, and the main window cannot be used until the dialog is closed. 
+This is useful for connection dialogs because the user must enter valid connection information before continuing with the application.
 
 ### Step 3 – Commit
 
@@ -708,11 +718,13 @@ The connection dialog should appear. Enter the base URL (`http://128.140.85.215:
 
 > **Screenshot 5:** Take a screenshot of the connection dialog.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="494" height="199" alt="5" src="https://github.com/user-attachments/assets/08b09968-a318-4786-babf-4dbcc02cf52b" />
+
 
 > **Screenshot 6:** Take a screenshot of the main window showing the Parts tab populated with data from the live server.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="841" height="662" alt="6" src="https://github.com/user-attachments/assets/bad639b7-7e2b-487a-9e4c-c019e7985a38" />
+
 
 ### Step 4 – Commit
 
@@ -726,11 +738,11 @@ git push
 
 **Question 4.1:** The `_refresh_all()` method is called in `__init__` and makes three HTTP requests before `mainloop()` starts. In what scenario could this block the UI from appearing? How would you fix it?
 
-> *Your answer:*
+> *Your answer:*The UI can freeze if the API server is slow or unavailable because the HTTP requests run before mainloop(). The fix is to run requests in a separate thread.
 
 **Question 4.2:** When `api.post_produktion()` raises an exception (e.g. `409 Conflict` due to insufficient parts), `messagebox.showerror` displays the error to the user. Look at the `requests` library documentation: what type of exception does `raise_for_status()` raise, and what attribute contains the server's response body?
 
-> *Your answer:*
+> *Your answer:*raise_for_status() raises a requests.exceptions.HTTPError. The response body is available in the exception's response attribute.
 
 ---
 
@@ -747,7 +759,9 @@ In the **Parts** tab, use the *Deliver parts* form:
 
 > **Screenshot 7:** Parts tab after delivering, showing updated stock values.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="923" height="77" alt="8" src="https://github.com/user-attachments/assets/06a69a38-b0c0-4b77-b586-d74349eae913" />
+
+
 
 ### Step 2 – Record a Production Run
 
@@ -759,7 +773,8 @@ In the **Products** tab, use the *Record production run* form:
 
 > **Screenshot 8:** Parts tab after production, showing reduced stock.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="923" height="77" alt="8" src="https://github.com/user-attachments/assets/65187c98-5bcf-4a41-8bbb-3ff57473adb0" />
+
 
 ### Step 3 – Check the Bill of Materials
 
@@ -767,7 +782,8 @@ Switch to the **Bill of Materials** tab. Enter Product ID `2` (Racing bike frame
 
 > **Screenshot 9:** Bill of Materials tab showing all five parts for the racing bike frame.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="457" height="202" alt="9" src="https://github.com/user-attachments/assets/6f212f32-f575-4c1b-a251-072b5e3eba41" />
+
 
 ### Step 4 – Check Out a Finished Product
 
@@ -860,11 +876,11 @@ git push
 
 **Question 6.1:** A `.whl` file still requires Python to be installed on the target machine. What problem does PyInstaller solve that `uv build` does not?
 
-> *Your answer:*
+> *Your answer:*PyInstaller creates a standalone executable that includes Python and all dependencies, so Python does not need to be installed on the target machine.
 
 **Question 6.2:** `[project.scripts]` defines `fabrik-frontend = "fabrik_frontend.__main__:main"`. Explain what happens when a user runs the command `fabrik-frontend` in their terminal after installing the wheel.
 
-> *Your answer:*
+> *Your answer:*The command starts the main() function from fabrik_frontend.__main__, which launches the application.
 
 ---
 
@@ -959,7 +975,8 @@ fabrik-frontend
 
 > **Screenshot 14:** Terminal showing the `.deb` installation and the application launching from `/usr/bin/fabrik-frontend`.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="1157" height="492" alt="14" src="https://github.com/user-attachments/assets/1750a67f-8766-4568-ae4b-f5ca39c0be48" />
+
 
 ---
 
@@ -1046,11 +1063,11 @@ git push
 
 **Question 8.1:** PyInstaller bundles a complete Python interpreter into `_internal/`. What is the typical size of a PyInstaller `--onedir` output compared to a minimal Python installation, and why is `--onedir` generally preferred over `--onefile` for desktop applications?
 
-> *Your answer:*
+> *Your answer:*PyInstaller creates a larger package because it includes Python and dependencies. --onedir is preferred because it starts faster and is easier to debug than --onefile.
 
 **Question 8.2:** A `.deb` package installed via `dpkg -i` does not appear in the system package manager's update mechanism. Which tool and repository format would you use to distribute updates automatically to Debian/Ubuntu users?
 
-> *Your answer:*
+> *Your answer:*Use APT with a Debian repository to distribute automatic updates to Debian/Ubuntu users.
 
 ---
 
@@ -1059,22 +1076,22 @@ git push
 **Question A – Separation of Concerns:**  
 `api.py` contains all HTTP logic; `ui.py` contains all widget code; `__main__.py` wires them together. Name one concrete benefit this separation provides when you want to write automated tests for the API client.
 
-> *Your answer:*
+> *Your answer:*The API client can be tested separately without starting the graphical interface.
 
 **Question B – Event-Driven vs Sequential:**  
 A fellow student proposes using a `while True` loop in the main thread to poll the API every 5 seconds and update the display. Explain why this approach would break the tkinter application, and describe the correct alternative.
 
-> *Your answer:*
+> *Your answer:*A while True loop blocks tkinter's main thread. The correct solution is to use threads or scheduled callbacks with after().
 
 **Question C – API Key in the Dialog:**  
 The connection dialog collects the API key at runtime and stores it in `api.HEADERS` for the session only. It is never written to disk. What are the security advantages of this approach compared to storing the key in a configuration file in the user's home directory?
 
-> *Your answer:*
+> *Your answer:*The API key is not stored permanently, reducing the risk of unauthorized access if files are read.
 
 **Question D – The Full Stack:**  
 You have now touched every layer of the system: PostgreSQL database → Docker Compose deployment → FastAPI REST layer → tkinter desktop client → native installer. Describe in one sentence the role of each layer, and explain which layer a new employee would need to understand to add a sixth part to the bill of materials without changing any other layer.
 
-> *Your answer:*
+> *Your answer:*PostgreSQL stores data, Docker deploys services, FastAPI provides the API, tkinter provides the desktop interface, and the installer distributes the application. To add a new part, the employee only needs to understand the database/API data model.
 
 ---
 
